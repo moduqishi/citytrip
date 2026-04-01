@@ -1,0 +1,11 @@
+# Copy this file to ../.env or application-local.yml and replace placeholders.
+# Do not commit real passwords or API keys.
+
+server:
+  port: ${SERVER_PORT:8082}
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/${APP_DB_NAME:city_trip_db}?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true}
+    username: ${DB_USERNAME:${APP_DB_USERNAME:root}}
+    password: ${DB_PASSWORD:${MYSQL_PWD:${APP_DB_PASSWORD:}}}
