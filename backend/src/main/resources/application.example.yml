@@ -9,3 +9,9 @@ spring:
     url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/${APP_DB_NAME:city_trip_db}?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true}
     username: ${DB_USERNAME:${APP_DB_USERNAME:root}}
     password: ${DB_PASSWORD:${MYSQL_PWD:${APP_DB_PASSWORD:}}}
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/*.xml
+  configuration:
+    # 自动完成 user_id <-> userId 这类下划线字段与驼峰属性映射，实体中无需重复 @TableField("user_id")。
+    map-underscore-to-camel-case: true
