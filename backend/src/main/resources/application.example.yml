@@ -15,3 +15,8 @@ mybatis-plus:
   configuration:
     # 自动完成 user_id <-> userId 这类下划线字段与驼峰属性映射，实体中无需重复 @TableField("user_id")。
     map-underscore-to-camel-case: true
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:replace-with-at-least-32-random-characters}
+    expiration-hours: ${APP_JWT_EXPIRATION_HOURS:24}
