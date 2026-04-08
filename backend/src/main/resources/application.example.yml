@@ -17,6 +17,8 @@ mybatis-plus:
     map-underscore-to-camel-case: true
 
 app:
+  cors:
+    allowed-origin-patterns: ${APP_CORS_ALLOWED_ORIGIN_PATTERNS:http://localhost:3000,http://127.0.0.1:3000}
   jwt:
     secret: ${APP_JWT_SECRET:replace-with-at-least-32-random-characters}
     expiration-hours: ${APP_JWT_EXPIRATION_HOURS:24}
