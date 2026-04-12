@@ -17,8 +17,25 @@ mybatis-plus:
     map-underscore-to-camel-case: true
 
 app:
+  algorithm:
+    weights:
+      priority-default-score: ${APP_ALGO_PRIORITY_DEFAULT_SCORE:7.5}
+      priority-multiplier: ${APP_ALGO_PRIORITY_MULTIPLIER:2.5}
+      theme-match-score: ${APP_ALGO_THEME_MATCH_SCORE:3.5}
+      route-score-weight: ${APP_ALGO_ROUTE_SCORE_WEIGHT:6.0}
+      route-travel-penalty-weight: ${APP_ALGO_ROUTE_TRAVEL_PENALTY_WEIGHT:1.0}
+      route-wait-penalty-weight: ${APP_ALGO_ROUTE_WAIT_PENALTY_WEIGHT:0.5}
+      route-crowd-penalty-weight: ${APP_ALGO_ROUTE_CROWD_PENALTY_WEIGHT:4.0}
   cors:
     allowed-origin-patterns: ${APP_CORS_ALLOWED_ORIGIN_PATTERNS:http://localhost:3000,http://127.0.0.1:3000}
   jwt:
     secret: ${APP_JWT_SECRET:replace-with-at-least-32-random-characters}
     expiration-hours: ${APP_JWT_EXPIRATION_HOURS:24}
+  amap:
+    enabled: ${APP_AMAP_ENABLED:false}
+    base-url: ${APP_AMAP_BASE_URL:https://restapi.amap.com}
+    api-key: ${APP_AMAP_API_KEY:}
+    security-key: ${APP_AMAP_SECURITY_KEY:}
+    sign-requests: ${APP_AMAP_SIGN_REQUESTS:false}
+    connect-timeout-ms: ${APP_AMAP_CONNECT_TIMEOUT_MS:1500}
+    read-timeout-ms: ${APP_AMAP_READ_TIMEOUT_MS:5000}
