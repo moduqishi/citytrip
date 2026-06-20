@@ -14,7 +14,19 @@
 - 用户手动选择出行方式后，后端调用高德路线 API 计算对应路段的耗时、距离、费用和导航步骤；
 - 生成后的路线可以保存、收藏、公开到社区、评论、点赞，并由管理员维护用户、POI 和社区内容。
 
-## 2. 当前技术栈
+
+## 2. ⼈员分⼯
+
+| ⼈员 | 姓名 | 负责内容 |
+|------|------|----------|
+| ⼈员⼀ | 李佳樊 | 数据库、MyBatis、POI 数据查询、用户行为统计 |
+| ⼈员⼆ | 罗鑫 | 登录注册、JWT、跨域、安全拦截 |
+| ⼈员三 | 汪炜翔 | 路线规划、POI 评分算法、路线生成、交通时间计算 |
+| ⼈员四 | 李浩宇 | 社区分享、评论、点赞、社区内容管理 |
+| ⼈员五 | 翟梓朔 | ⾏程保存、历史⾏程、收藏、公开状态 |
+| ⼈员六 | 李栎兴 | 后台用户管理、后台 POI 管理、项目配置、公共基础设施 |
+
+## 3. 当前技术栈
 
 ### 前端
 
@@ -38,15 +50,8 @@
 - 高德地图 Web 服务 API
 - JUnit 5 / Mockito
 
-### 已移除或不再依赖
 
-- 不依赖 AI / LLM 网关；
-- 不依赖 Redis；
-- 不使用 Flyway 自动迁移；
-- 不提供 Docker / Docker Compose 部署；
-- 不保留路线版本恢复、版本比对、手动编辑历史等复杂功能。
-
-## 3. 主要功能
+## 4. 主要功能
 
 | 模块 | 功能 |
 | --- | --- |
@@ -60,7 +65,7 @@
 | 后台管理 | 用户启停、POI 增删改查、POI 临时关闭、社区内容管理 |
 | 安全控制 | 登录拦截、管理员拦截、密码加密、验证码 TTL、单日登录失败计数 |
 
-## 4. 系统架构
+## 5. 系统架构
 
 ```mermaid
 flowchart LR
@@ -100,7 +105,7 @@ model/vo/                     返回给前端的展示对象
 config/                       拦截器、跨域、JWT、高德、启动诊断等配置
 ```
 
-## 5. 路线规划逻辑
+## 6. 路线规划逻辑
 
 ### 5.1 请求输入
 
@@ -167,7 +172,7 @@ POST /api/itineraries/{id}/segments/{segmentIndex}/travel
 
 如果高德接口不可用，系统会回退到本地距离估算，保证页面仍可展示基础信息。
 
-## 6. 安全与性能设计
+## 7. 安全与性能设计
 
 ### 6.1 邮箱验证码
 
@@ -197,7 +202,7 @@ POST /api/itineraries/{id}/segments/{segmentIndex}/travel
 - `AuthInterceptor` 解析 JWT 并写入 `BaseContext`；
 - `AdminInterceptor` 校验后台接口管理员权限。
 
-## 7. 数据库说明
+## 8. 数据库说明
 
 当前项目直连 MySQL，不使用 Flyway。期末提交用的数据库转储脚本放在根目录 `db/`，后端调试用的初始化和升级脚本保留在 `backend/sql/`。
 
@@ -248,7 +253,7 @@ mybatis-plus:
 因此数据库中的 `user_id`、`plan_fact_id` 等下划线字段会自动映射到实体类中的 `userId`、`planFactId`，实体中不需要重复写 `@TableField("user_id")`。  
 仍然保留的 `@TableField(exist = false)` 和 `updateStrategy = FieldStrategy.ALWAYS` 是有业务含义的，不能删除。
 
-## 8. 本地运行
+## 9. 本地运行
 
 ### 8.1 环境要求
 
@@ -341,7 +346,7 @@ http://127.0.0.1:3000
 
 Vite 已配置 `/api` 代理，会把前端请求转发到后端。
 
-## 9. 常用接口
+## 10. 常用接口
 
 接口设计以资源名词和 HTTP 方法表达操作为主。为了不影响已有前端调用，后端仍保留少量历史兼容路径，例如 `/generate`、`/send-code`、`/favorite`、`/public`、`/list`，答辩和文档展示建议优先使用下表中的 REST 风格路径。
 
@@ -405,7 +410,7 @@ Vite 已配置 `/api` 代理，会把前端请求转发到后端。
 | `PATCH` | `/api/admin/community/posts/{id}` | 置顶或取消置顶 |
 | `DELETE` | `/api/admin/community/posts/{id}` | 删除社区内容 |
 
-## 10. 前端页面
+## 11. 前端页面
 
 | 路由 | 页面 |
 | --- | --- |
@@ -419,7 +424,7 @@ Vite 已配置 `/api` 代理，会把前端请求转发到后端。
 | `/admin/pois` | 后台 POI 管理 |
 | `/admin/community` | 后台社区内容管理 |
 
-## 11. 项目结构
+## 12. 项目结构
 
 ```text
 .
@@ -457,7 +462,7 @@ Vite 已配置 `/api` 代理，会把前端请求转发到后端。
 └── README.md
 ```
 
-## 12. 期末源代码要求对照
+## 13. 期末源代码要求对照
 
 ### 12.1 MVC 与四层结构
 
@@ -489,7 +494,7 @@ Mapper 层中部分接口看起来“空”，是因为 MyBatis-Plus 的 `BaseMa
 | Servlet | Spring MVC 内置 `DispatcherServlet` 统一接收 HTTP 请求，再分发到 `@RestController` 方法 | `controller/` |
 | JSP / EL / JSTL | 前端改用 Vue 模板、响应式变量和条件/循环渲染完成页面展示 | `frontend/src/views/`、`frontend/src/components/` |
 | JavaBean | 实体、请求对象、返回对象均为 JavaBean 风格对象 | `model/entity/`、`model/dto/`、`model/vo/` |
-| 过滤器 Filter | `ApiRequestTraceFilter` 对 `/api/**` 请求生成追踪 ID；认证权限由 Spring 拦截器在 Controller 前完成 | `config/ApiRequestTraceFilter.java`、`config/AuthInterceptor.java`、`config/AdminInterceptor.java` |
+| 过滤器 Filter | `CommunityProfanityFilter` 在社区帖子和评论进入 Controller 前，把标题、正文中的脏话替换为 `***`；认证权限由 Spring 拦截器完成 | `config/CommunityProfanityFilter.java`、`config/AuthInterceptor.java`、`config/AdminInterceptor.java` |
 | 监听器 Listener | 使用 Spring 事件监听应用启动完成，检查数据库连接和表结构 | `config/DatabaseStartupDiagnostics.java` |
 | MVC | Vue 视图 + Controller 请求入口 + Service 业务 + Mapper 数据访问 | `frontend/`、`backend/src/main/java/com/citytrip/` |
 
@@ -501,16 +506,6 @@ Mapper 层中部分接口看起来“空”，是因为 MyBatis-Plus 的 `BaseMa
 - 后端代码：由 6 名成员按模块分工维护，允许使用 AI 辅助补注释、查错和局部重构，但每个成员需要理解本人负责模块的核心流程；
 - 数据库脚本、接口联调、测试运行和最终演示：由小组成员共同验证，不能只依赖 AI 输出。
 
-后端 6 人分工建议按 Gitee 提交记录对应到以下模块，答辩前把“成员/账号”替换为真实信息：
-
-| 分工模块 | 主要代码 | 答辩可讲重点 |
-| --- | --- | --- |
-| 认证与用户 | `AuthController`、`UserServiceImpl`、`EmailVerificationCodeService` | 邮箱验证码 TTL、BCrypt、JWT、登录失败计数 |
-| 路线生成 | `GenerateItineraryUseCase`、`PlanningOrchestrator`、`ItineraryRouteOptimizer` | 候选 POI、最近点优先、营业时间约束 |
-| POI 与地图 | `PoiController`、`PoiServiceImpl`、`AmapTravelTimeServiceImpl` | 本地 POI、高德搜索、用户选择交通方式后计算路线 |
-| 行程管理 | `ItineraryController`、`SavedItineraryCommandService`、`ItineraryQueryService` | 保存、历史、收藏、公开、详情查询 |
-| 社区互动 | `CommunityController`、`CommunityInteractionService`、`CommunityItineraryQueryService` | 公开路线、评论、点赞、置顶、保存他人路线 |
-| 后台与数据库 | `AdminController`、`AdminServiceImpl`、`mapper/`、`db/city_trip_db.sql` | 用户启停、POI 管理、社区管理、表结构和测试数据 |
 
 ### 12.5 源代码要求达成结果
 
@@ -521,7 +516,7 @@ Mapper 层中部分接口看起来“空”，是因为 MyBatis-Plus 的 `BaseMa
 | 技术合理性 20% | 使用 Spring Boot 和 Vue 时，已在 README 中说明 Servlet/JSP/JavaBean/EL/JSTL/过滤器/监听器映射关系。 |
 | 代码规范与数据设计 10% | 后端主要类、接口、方法已补充中文注释；数据库脚本放入 `db/`，表字段有注释并包含演示 POI 数据。 |
 
-## 13. 测试与验证
+## 14. 测试与验证
 
 后端测试：
 
@@ -543,17 +538,6 @@ npm test
 cd frontend
 npm run build
 ```
-
-## 14. 答辩讲解重点
-
-建议答辩时按以下顺序讲：
-
-1. **系统闭环**：注册登录 → 填写偏好 → 生成路线 → 选择交通方式 → 保存收藏 → 社区分享 → 后台管理；
-2. **去 AI 后的可解释算法**：POI 来源、评分维度、最近点优先、营业时间约束；
-3. **高德 API 使用边界**：地图展示、地点搜索、用户选择交通方式后的路线计算；
-4. **安全设计**：BCrypt、JWT、登录拦截、管理员拦截、内存验证码 TTL、单日登录失败计数；
-5. **数据库直连**：MyBatis-Plus + MySQL，实体驼峰映射由配置统一处理；
-6. **工程完整度**：前端页面、后端分层、根目录 `db/` SQL 脚本、单元测试、后台管理均可演示。
 
 ## 15. 注意事项
 
